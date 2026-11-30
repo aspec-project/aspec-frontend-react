@@ -48,27 +48,27 @@ function validateBillingData(data) {
   const errors = {}
 
   if (!data.billing_name.trim()) {
-    errors.billing_name = 'Indica o nome para faturação.'
+    errors.billing_name = 'Indique o nome para faturação.'
   }
 
   if (!data.nif.trim()) {
-    errors.nif = 'Indica o NIF.'
+    errors.nif = 'Indique o NIF.'
   } else if (!isValidPortugueseNif(data.nif)) {
-    errors.nif = 'Indica um NIF português válido.'
+    errors.nif = 'Indique um NIF português válido.'
   }
 
   if (!data.billing_address.trim()) {
-    errors.billing_address = 'Indica a morada de faturação.'
+    errors.billing_address = 'Indique a morada de faturação.'
   }
 
   if (!data.billing_postal_code.trim()) {
-    errors.billing_postal_code = 'Indica o código postal.'
+    errors.billing_postal_code = 'Indique o código postal.'
   } else if (!/^[1-9]\d{3}-\d{3}$/.test(data.billing_postal_code.trim())) {
-    errors.billing_postal_code = 'Usa o formato 1234-567.'
+    errors.billing_postal_code = 'Use o formato 1234-567.'
   }
 
   if (!data.billing_city.trim()) {
-    errors.billing_city = 'Indica a localidade.'
+    errors.billing_city = 'Indique a localidade.'
   }
 
   return errors
@@ -110,7 +110,7 @@ function getLoadError(error) {
   if (normalized.status === 429) {
     return {
       type: 'generic',
-      message: 'Foram feitos demasiados pedidos. Tenta novamente dentro de um minuto.',
+      message: 'Foram feitos demasiados pedidos. Tente novamente dentro de um minuto.',
     }
   }
 
@@ -309,7 +309,7 @@ function AccountActivationPage() {
       ) {
         setLoadError(getLoadError(error))
       } else if (normalized.status === 429) {
-        setSubmitError('Foram feitos demasiados pedidos. Tenta novamente dentro de um minuto.')
+        setSubmitError('Foram feitos demasiados pedidos. Tente novamente dentro de um minuto.')
       } else if (
         normalized.status === 409 &&
         normalized.message === 'Já existe uma subscrição em curso para esta conta.'

@@ -9,7 +9,7 @@ const initialFilters = { tab: 'all', search: '', includeAdmins: false, page: 1 }
 
 /**
  * Estado e pedidos da lista de utilizadores do backoffice: chip de estado da subscrição, pesquisa
- * com debounce, "Ver admins" e paginação. Cancela o pedido anterior sempre que os filtros mudam e, se a
+ * com debounce, "Ver administradores" e paginação. Cancela o pedido anterior sempre que os filtros mudam e, se a
  * página atual ficar vazia (ex.: depois de uma ação), passa para a última página.
  *
  * @param {{initialTab?: string|null}} [options] `initialTab` é o chip inicial (ex.: vindo do URL); só é usado

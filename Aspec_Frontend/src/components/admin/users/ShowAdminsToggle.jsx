@@ -13,8 +13,8 @@ export default function ShowAdminsToggle({ pressed, onToggle }) {
     <button
       type="button"
       aria-pressed={pressed}
-      aria-label="Ver admins"
-      title={pressed ? 'Esconder admins' : 'Mostrar admins'}
+      aria-label="Ver administradores"
+      title={pressed ? 'Esconder administradores' : 'Mostrar administradores'}
       onClick={onToggle}
       className={`flex items-center justify-center rounded-lg border p-2.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#315a79] ${pressed ? 'border-[#0d1f35] bg-[#0d1f35] text-white' : 'border-gray-200 bg-white text-[#0d1f35] hover:border-[#0d1f35]'}`}
     >
