@@ -16,7 +16,7 @@ export function AdminBadge() {
   return (
     <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-[#0d1f35] px-2 py-0.5 text-xs font-semibold text-white">
       <Shield size={12} aria-hidden="true" />
-      Admin
+      Administrador
     </span>
   )
 }
@@ -24,7 +24,7 @@ export function AdminBadge() {
 /**
  * Tabela da lista de utilizadores do backoffice. Mostra os itens pela ordem recebida do servidor,
  * com a ligação "Ver detalhe" (👁) em todas as linhas e as ações disponíveis para cada utilizador.
- * Os admins têm o badge "Admin" e a linha do admin com sessão iniciada é marcada com "(você)".
+ * Os admins têm o badge "Administrador" e a linha do admin com sessão iniciada é marcada com "(a sua conta)".
  *
  * @param {{
  *   users: object[],
@@ -63,7 +63,7 @@ export default function UsersTable({ users, busy = false, currentUserId, onActio
                       <p className="flex items-center gap-2 font-semibold text-[#0d1f35]">
                         <span>{getDisplayName(user)}</span>
                         {user.role?.name === 'Admin' && <AdminBadge />}
-                        {user.id === currentUserId && <span className="text-xs font-normal text-gray-400">(você)</span>}
+                        {user.id === currentUserId && <span className="text-xs font-normal text-gray-400">(a sua conta)</span>}
                       </p>
                       {profile?.business_name && <p className="text-xs text-gray-500">{profile.business_name}</p>}
                     </div>

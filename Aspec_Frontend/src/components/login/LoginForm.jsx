@@ -88,7 +88,7 @@ export default function LoginForm({
           </label>
           <input
             type="email"
-            placeholder="o-teu@email.pt"
+            placeholder="nome@exemplo.pt"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             className="w-full px-4 py-2.5 rounded-xl border text-sm text-black outline-none transition"

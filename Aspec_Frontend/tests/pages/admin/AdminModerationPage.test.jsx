@@ -220,7 +220,7 @@ describe('Moderação de Conteúdos', () => {
     const { unmount } = show()
     await waitForList()
 
-    const plural = screen.getByText(exactText('4 avaliações sinalizadas ocultas ao público até decisão do admin.'))
+    const plural = screen.getByText(exactText('4 avaliações sinalizadas ocultas ao público até decisão do administrador.'))
     expect(plural.closest('[role="alert"]')).toBeNull()
     unmount()
 
@@ -228,14 +228,14 @@ describe('Moderação de Conteúdos', () => {
     const second = show()
     await waitForList()
 
-    expect(screen.getByText(exactText('1 avaliação sinalizada oculta ao público até decisão do admin.'))).toBeInTheDocument()
+    expect(screen.getByText(exactText('1 avaliação sinalizada oculta ao público até decisão do administrador.'))).toBeInTheDocument()
     second.unmount()
 
     getAdminReviews.mockResolvedValue(list([visible], { total: 1 }, { all: 1, flagged: 0, visible: 1, hidden: 0 }))
     show()
     await waitForList()
 
-    expect(screen.queryByText(/ao público até decisão do admin/)).not.toBeInTheDocument()
+    expect(screen.queryByText(/ao público até decisão do administrador/)).not.toBeInTheDocument()
   })
 
   it('mostra um cartão por avaliação com autor, avaliado, estrelas, comentário e data, sem emails nem ids', async () => {

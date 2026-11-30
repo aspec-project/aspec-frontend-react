@@ -258,7 +258,7 @@ describe('Gestão de Utilizadores', () => {
     expect(screen.queryByRole('checkbox')).not.toBeInTheDocument()
     expect(screen.queryByRole('button', { name: /Exportar/ })).not.toBeInTheDocument()
 
-    const eye = screen.getByRole('button', { name: 'Ver admins' })
+    const eye = screen.getByRole('button', { name: 'Ver administradores' })
     const group = screen.getByRole('group', { name: 'Filtrar por estado' })
     expect(eye).toHaveAttribute('aria-pressed', 'false')
     expect(group).not.toContainElement(eye)
@@ -274,7 +274,7 @@ describe('Gestão de Utilizadores', () => {
 
     await waitFor(() => expect(lastCall()).toEqual([{ search: '', includeAdmins: true, page: 1 }, expect.any(AbortSignal)]))
     expect(eye).toHaveAttribute('aria-pressed', 'true')
-    expect(eye).toHaveAttribute('title', 'Esconder admins')
+    expect(eye).toHaveAttribute('title', 'Esconder administradores')
 
     await user.click(eye)
 
@@ -358,12 +358,12 @@ describe('Gestão de Utilizadores', () => {
     await waitForTable()
     getAdminUsers.mockResolvedValue(list([adminUser, ...items]))
 
-    await user.click(screen.getByRole('button', { name: 'Ver admins' }))
+    await user.click(screen.getByRole('button', { name: 'Ver administradores' }))
 
     await waitFor(() => expect(lastCall()).toEqual([{ search: '', includeAdmins: true, page: 1 }, expect.any(AbortSignal)]))
     await waitFor(() => expect(screen.getAllByText('admin@aspec.pt')).toHaveLength(2))
     const row = within(screen.getAllByText('admin@aspec.pt')[0].closest('tr'))
-    expect(row.getByText('Admin')).toBeInTheDocument()
+    expect(row.getByText('Administrador')).toBeInTheDocument()
     const cells = row.getAllByRole('cell')
     expect(cells[1]).toHaveTextContent(/^—$/)
     expect(cells[2]).toHaveTextContent(/^—$/)
@@ -482,7 +482,7 @@ describe('Gestão de Utilizadores', () => {
     await user.click(screen.getByRole('button', { name: 'Página 2' }))
     await waitFor(() => expect(lastCall()[0]).toMatchObject({ subscriptionState: 'active', page: 2 }))
 
-    await user.click(screen.getByRole('button', { name: 'Ver admins' }))
+    await user.click(screen.getByRole('button', { name: 'Ver administradores' }))
 
     await waitFor(() => expect(lastCall()[0]).toEqual({ subscriptionState: 'active', search: '', includeAdmins: true, page: 1 }))
   })
@@ -523,30 +523,30 @@ describe('Gestão de Utilizadores', () => {
       ...items,
     ]))
 
-    await user.click(screen.getByRole('button', { name: 'Ver admins' }))
+    await user.click(screen.getByRole('button', { name: 'Ver administradores' }))
     await screen.findAllByText('outro@aspec.pt')
 
     expect(rowOf('Maria Santos').getByRole('button', { name: 'Aprovar Maria Santos' })).toBeInTheDocument()
 
     const own = rowOfEmail('admin@aspec.pt')
-    expect(own.getByText('Admin')).toBeInTheDocument()
-    expect(own.getByText('(você)')).toBeInTheDocument()
+    expect(own.getByText('Administrador')).toBeInTheDocument()
+    expect(own.getByText('(a sua conta)')).toBeInTheDocument()
     expect(actionLabels(own)).toEqual(['Despromover admin@aspec.pt (indisponível na própria conta)'])
     expect(own.getByRole('button', { name: 'Despromover admin@aspec.pt (indisponível na própria conta)' })).toBeDisabled()
 
     const other = rowOfEmail('outro@aspec.pt')
-    expect(other.getByText('Admin')).toBeInTheDocument()
-    expect(other.queryByText('(você)')).not.toBeInTheDocument()
+    expect(other.getByText('Administrador')).toBeInTheDocument()
+    expect(other.queryByText('(a sua conta)')).not.toBeInTheDocument()
     expect(actionLabels(other)).toEqual(['Enviar email outro@aspec.pt', 'Despromover outro@aspec.pt'])
     expect(other.getByRole('button', { name: 'Despromover outro@aspec.pt' })).toBeEnabled()
 
     const technical = rowOfEmail('tecnico@aspec.pt')
     expect(technical.getByText('Isento')).toBeInTheDocument()
-    expect(technical.getByText('Admin')).toBeInTheDocument()
+    expect(technical.getByText('Administrador')).toBeInTheDocument()
     expect(technical.queryAllByRole('button')).toHaveLength(0)
     expect(within(technical.getAllByRole('cell').at(-1)).getByText('Sem ações')).toBeInTheDocument()
 
-    expect(screen.getAllByText('(você)')).toHaveLength(1)
+    expect(screen.getAllByText('(a sua conta)')).toHaveLength(1)
   })
 
   it('promove um membro ativo e recarrega a lista com os mesmos filtros', async () => {
@@ -973,7 +973,7 @@ describe('Gestão de Utilizadores', () => {
     expect(within(rowOf('Rita Ferreira').getAllByRole('cell').at(-1)).getByText('Sem ações')).toBeInTheDocument()
 
     getAdminUsers.mockResolvedValue(list([otherAdmin, ...items]))
-    await user.click(screen.getByRole('button', { name: 'Ver admins' }))
+    await user.click(screen.getByRole('button', { name: 'Ver administradores' }))
     await screen.findAllByText('outro@aspec.pt')
 
     const otherRow = rowOfEmail('outro@aspec.pt')

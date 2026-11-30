@@ -75,8 +75,8 @@ export function getFlaggedBannerText(count) {
   if (!count) return null
 
   return count === 1
-    ? { strong: '1 avaliação sinalizada', rest: ' oculta ao público até decisão do admin.' }
-    : { strong: `${count} avaliações sinalizadas`, rest: ' ocultas ao público até decisão do admin.' }
+    ? { strong: '1 avaliação sinalizada', rest: ' oculta ao público até decisão do administrador.' }
+    : { strong: `${count} avaliações sinalizadas`, rest: ' ocultas ao público até decisão do administrador.' }
 }
 
 /**
