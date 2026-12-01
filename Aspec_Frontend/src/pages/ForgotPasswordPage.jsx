@@ -154,7 +154,7 @@ export default function ForgotPasswordPage() {
                 value={email}
                 onChange={handleEmailChange}
                 autoComplete="email"
-                placeholder="o-teu@email.pt"
+                placeholder="nome@exemplo.pt"
                 className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-[#8a7043] focus:ring-2 focus:ring-[#8a7043]/20"
               />
 

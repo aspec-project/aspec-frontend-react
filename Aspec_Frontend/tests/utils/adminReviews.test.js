@@ -46,8 +46,8 @@ describe('regras da moderação de avaliações', () => {
   })
 
   it('escreve a faixa das sinalizadas no singular e no plural e não a mostra com zero', () => {
-    expect(getFlaggedBannerText(1)).toEqual({ strong: '1 avaliação sinalizada', rest: ' oculta ao público até decisão do admin.' })
-    expect(getFlaggedBannerText(4)).toEqual({ strong: '4 avaliações sinalizadas', rest: ' ocultas ao público até decisão do admin.' })
+    expect(getFlaggedBannerText(1)).toEqual({ strong: '1 avaliação sinalizada', rest: ' oculta ao público até decisão do administrador.' })
+    expect(getFlaggedBannerText(4)).toEqual({ strong: '4 avaliações sinalizadas', rest: ' ocultas ao público até decisão do administrador.' })
     expect(getFlaggedBannerText(0)).toBeNull()
   })
 

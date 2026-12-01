@@ -459,7 +459,7 @@ describe('Detalhe do membro', () => {
     show()
 
     expect(await loaded('helena@brandao.pt')).toBeInTheDocument()
-    expect(screen.getAllByText('Admin').length).toBeGreaterThan(0)
+    expect(screen.getAllByText('Administrador').length).toBeGreaterThan(0)
     const conta = region('Conta')
     for (const label of ['Responsável', 'Telefone pessoal', 'Núcleo']) {
       expect(field(conta, label)).toHaveTextContent('Não indicado')
@@ -535,7 +535,7 @@ describe('Detalhe do membro', () => {
     expect((await screen.findByText(message)).closest('[role="status"]')).not.toBeNull()
     await waitFor(() => expect(getAdminUser).toHaveBeenCalledTimes(2))
     expect(await screen.findByRole('button', { name: 'Despromover Maria Santos' })).toBeInTheDocument()
-    expect(screen.getAllByText('Admin').length).toBeGreaterThan(0)
+    expect(screen.getAllByText('Administrador').length).toBeGreaterThan(0)
   })
 
   it.each(['trial', 'grace'])('um membro com a subscrição %s não tem Promover a administrador', async (value) => {

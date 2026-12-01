@@ -100,7 +100,7 @@ export default function LogoUploader({
     if (!file) return
 
     if (!acceptedImageTypes.includes(file.type)) {
-      setError('Seleciona uma imagem JPG, PNG ou WebP.')
+      setError('Selecione uma imagem JPG, PNG ou WebP.')
       event.target.value = ''
       return
     }
@@ -166,7 +166,7 @@ export default function LogoUploader({
         </span>
         <div>
           <h2 className="text-lg font-semibold text-[#0d1f35]">Logótipo da empresa</h2>
-          <p className="mt-1 text-sm leading-6 text-slate-600">Escolhe a área da imagem que deve aparecer no logótipo circular da tua empresa.</p>
+          <p className="mt-1 text-sm leading-6 text-slate-600">Escolha a área da imagem que deve aparecer no logótipo circular da sua empresa.</p>
         </div>
       </div>
 
@@ -216,7 +216,7 @@ export default function LogoUploader({
 
           {selectedFile ? (
             <div className="mt-5 rounded-xl border border-slate-200 bg-slate-50 p-4">
-              <p className="flex items-center gap-2 text-sm font-semibold text-[#0d1f35]"><Move size={16} className="text-[#9b7b45]" aria-hidden="true" />Arrasta a imagem dentro do círculo para escolher a área visível.</p>
+              <p className="flex items-center gap-2 text-sm font-semibold text-[#0d1f35]"><Move size={16} className="text-[#9b7b45]" aria-hidden="true" />Arraste a imagem dentro do círculo para escolher a área visível.</p>
               <label htmlFor="logo-zoom" className="mt-5 flex items-center gap-2 text-sm font-medium text-[#0d1f35]"><ZoomIn size={16} className="text-[#9b7b45]" aria-hidden="true" />Zoom</label>
               <input id="logo-zoom" type="range" min="1" max="3" step="0.05" value={crop.zoom} onChange={(event) => setCrop((currentCrop) => ({ ...currentCrop, zoom: Number(event.target.value) }))} className="mt-3 w-full accent-[#9b7b45]" />
               <div className="mt-5 flex flex-wrap gap-3">

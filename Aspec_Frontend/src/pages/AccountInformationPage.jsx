@@ -402,7 +402,7 @@ export default function AccountInformationPage() {
             </h1>
 
             <p className="mt-3 text-sm leading-6 text-slate-600">
-              Consulta e atualiza os dados pessoais associados à tua conta
+              Consulte e atualize os dados pessoais associados à sua conta
               ASPEC.
             </p>
 
@@ -608,7 +608,7 @@ export default function AccountInformationPage() {
               Alterar palavra-passe
             </h2>
             <p className="mt-1 text-sm text-slate-600">
-              Usa uma palavra-passe forte e diferente das que utilizas noutros
+              Use uma palavra-passe forte e diferente das que utiliza noutros
               serviços.
             </p>
           </div>
@@ -632,7 +632,7 @@ export default function AccountInformationPage() {
               Preferências de comunicação
             </h2>
             <p className="mt-1 text-sm leading-6 text-slate-600">
-              Escolhe os emails relacionados com eventos que pretendes receber.
+              Escolha os emails relacionados com eventos que pretende receber.
             </p>
           </div>
         </div>

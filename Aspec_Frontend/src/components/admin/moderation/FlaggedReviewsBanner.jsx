@@ -2,7 +2,7 @@ import { AlertTriangle } from 'lucide-react'
 import { getFlaggedBannerText } from '../../../utils/adminReviews'
 
 /**
- * Faixa vermelha com o número de avaliações sinalizadas, que estão ocultas ao público até decisão do admin.
+ * Faixa vermelha com o número de avaliações sinalizadas, que estão ocultas ao público até decisão do administrador.
  * É texto estático (não é um alerta), para não ser anunciada a cada recarga. Não desenha nada com 0.
  *
  * @param {{count: number}} props Número de avaliações sinalizadas.

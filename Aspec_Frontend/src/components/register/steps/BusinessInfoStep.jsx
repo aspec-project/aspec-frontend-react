@@ -82,7 +82,7 @@ export default function BusinessInfoStep({
           {...bind("description")}
           maxLength={1000}
           rows={3}
-          placeholder="Descreve brevemente os teus produtos/serviços..."
+          placeholder="Descreva brevemente os seus produtos/serviços..."
           className={`${inputCls} resize-none`}
         />
       </Field>

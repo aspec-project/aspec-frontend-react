@@ -152,7 +152,7 @@ useEffect(() => {
     const remainingSlots = maximumImages - images.length
 
     if (remainingSlots <= 0) {
-      setError(`Só podes adicionar até ${maximumImages} imagens ao portefólio.`)
+      setError(`Só pode adicionar até ${maximumImages} imagens ao portefólio.`)
       resetFileInput()
       return
     }
@@ -303,7 +303,7 @@ useEffect(() => {
           <h2 className="text-lg font-semibold text-slate-900">Portefólio</h2>
 
           <p className="mt-1 text-sm text-slate-600">
-            Adiciona imagens dos teus trabalhos, projetos ou serviços.
+            Adicione imagens dos seus trabalhos, projetos ou serviços.
           </p>
         </div>
 
@@ -344,11 +344,11 @@ useEffect(() => {
         </span>
 
         <span className="mt-4 text-sm font-semibold text-slate-700">
-          Seleciona imagens ou arrasta-as para aqui
+          Selecione imagens ou arraste-as para aqui
         </span>
 
         <span className="mt-1 text-sm text-slate-500">
-          Podes escolher várias imagens ao mesmo tempo.
+          Pode escolher várias imagens ao mesmo tempo.
         </span>
 
         <span className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-amber-700">

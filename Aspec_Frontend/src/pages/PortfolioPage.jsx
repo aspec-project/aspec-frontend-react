@@ -208,7 +208,7 @@ export default function PortfolioPage() {
         </h1>
 
         <p className="mt-3 max-w-2xl text-slate-600">
-          Adiciona, remove e organiza as imagens apresentadas no teu perfil
+          Adicione, remova e organize as imagens apresentadas no seu perfil
           público.
         </p>
       </div>
